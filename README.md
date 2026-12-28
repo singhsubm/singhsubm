@@ -69,6 +69,22 @@ These public projects are practical, inspectable starting points for my work on 
 
 The included demonstration records in these tools are synthetic unless a dataset is explicitly identified otherwise. The projects are evaluation utilities and prototypes—not claims of measured commercial-model performance.
 
+## Computational fluid dynamics and OpenFOAM case studies
+
+Five separate engineering tasks covering coating-flow stability, automated case generation, and turbomachinery sealing. Build dates below are reproduced from the company-supplied task inventory; they are task build dates, not Git publication dates.
+
+| Project | Company-listed build date | Scope |
+|---|---:|---|
+| [Battery-slurry slot-die bead release](https://github.com/singhsubm/SHUBHAM_SINGH_PORTFOLIO/blob/main/case-studies/openfoam-cfd/slot-die-release.md) | 26 Dec 2025 | Multiphase coating-bead stability and release decisions |
+| [Slot-die operating-envelope bracketing](https://github.com/singhsubm/SHUBHAM_SINGH_PORTFOLIO/blob/main/case-studies/openfoam-cfd/slot-die-envelope.md) | 27 Sep 2026 | Releasable film limits across two web speeds |
+| [Parameterised slot-die case generator](https://github.com/singhsubm/SHUBHAM_SINGH_PORTFOLIO/blob/main/case-studies/openfoam-cfd/slot-die-generator.md) | 02 Dec 2025 | Reusable OpenFOAM case generation for in-range settings |
+| [Compressible annular air-seal generator](https://github.com/singhsubm/SHUBHAM_SINGH_PORTFOLIO/blob/main/case-studies/openfoam-cfd/compressible-air-seal.md) | 07 Dec 2026 | Leakage, shaft power and air-temperature behaviour |
+| [Buffered labyrinth-seal assessment](https://github.com/singhsubm/SHUBHAM_SINGH_PORTFOLIO/blob/main/case-studies/openfoam-cfd/buffered-labyrinth-seal.md) | 28 Dec 2025 | Buffer-pressure threshold across four operating conditions |
+
+**Reported platform outcomes:** Claude Opus 5.6 received full marks in 5/5 runs on each completed task. Neon platform results were reported as 2/5 or 3/5 per task; individual task-to-score mapping was not retained, so the range is stated without inventing a mapping. These are owner-reported results, not independent reruns in this portfolio publication.
+
+The detailed case studies are sanitized summaries. Hidden gold solutions, alternative reference implementations, verifier code, calibration scripts and reviewer notes are not published.
+
 ## Selected engineering work
 
 ### AI-powered code review
