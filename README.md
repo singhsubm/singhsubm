@@ -13,7 +13,7 @@
 <h1 align="center">Shubham Singh</h1>
 
 <p align="center">
-  <strong>AI Evaluation &amp; Research Engineering · Benchmark Design · Systems Verification</strong>
+  <strong>AI Evaluation Engineer · Benchmark & Task Design · Systems Verification · Software Engineering</strong>
 </p>
 
 <p align="center">
@@ -24,115 +24,219 @@
 
 ---
 
-## I build evaluations that make intelligent systems prove their work.
+## 🔬 Core Focus & Engineering Specialization
 
-My work sits at the intersection of **frontier AI evaluation, research-grade task design, coding-agent reliability, and engineering verification**.
+I work across **AI evaluation, benchmark task engineering, deterministic grading, agent reliability analysis, and systems-level verification**. My focus is turning open-ended engineering problems into tasks with observable outcomes, reproducible environments, defensible references, and checks that distinguish a genuinely correct solution from a plausible-looking one.
 
-I turn difficult problems into things that can be run, inspected, and judged objectively: precise task specifications, reproducible environments, reference implementations, outcome-focused scorers, and tests designed to expose plausible but incorrect solutions.
+### 🎯 Agentic Evaluation & Task Design
 
-I also work hands-on across software and systems engineering—from Python evaluation tooling and backend applications to C17 validation, Verilog/AXI design analysis, and RTL testbenches.
+- **Multi-step agent workflows:** Design and analyse tasks involving tool use, state changes, context retention, recovery from failed actions, and consistency across a sequence of constraints.
+- **Terminal and environment-based tasks:** Work with realistic command-line workflows, repository state, build systems, process behaviour, filesystem constraints, and reproducible Linux environments.
+- **Software engineering tasks:** Study bug-fix tasks, regression behaviour, reference patches, hidden tests, and the distinction between a patch that passes visible checks and one that preserves intended behaviour.
+- **STEM and engineering reasoning:** Build tasks around numerical interpretation, scientific evidence, computational modelling, and engineering decisions that require more than surface-level pattern matching.
 
-## Research and engineering focus
+### 🧪 Deterministic Grading & Verifier Engineering
 
-| Area | What I work on |
-|---|---|
-| **Frontier AI evaluation** | Model behaviour analysis, task design, response evaluation, dataset refinement, prompt engineering, and failure analysis. |
-| **Coding-agent benchmarks** | SWE and terminal-agent tasks, long-horizon workflows, trajectory inspection, environment design, and objective grading. |
-| **STEM and scientific reasoning** | Research-level mathematics, physics, and computer-science problems; worked derivations; computational checks; Python reference solutions. |
-| **Verifier and grader engineering** | Deterministic test environments, reference implementations, hidden/edge-case testing, scoring calibration, and failure isolation. |
-| **Systems and RTL verification** | C17, memory/runtime validation, Verilog, AXI protocols, Cocotb, Icarus Verilog, Verilator, and Yosys. |
-| **Software engineering** | Python, JavaScript, React, Node.js, Express, MongoDB, REST APIs, and practical full-stack applications. |
+- **Outcome-based scoring:** Map task requirements to independently measurable checks rather than grading superficial action sequences.
+- **Reference and negative controls:** Compare a known-good implementation against plausible near-misses, incomplete attempts, and boundary-case failures.
+- **Verifier integrity:** Inspect test collection, hidden-test isolation, artifact paths, exit codes, and whether the grader measures the requirements stated in the prompt.
+- **Failure attribution:** Separate model capability failures from environment problems, ambiguous instructions, invalid tests, and scorer defects.
+- **Reproducibility:** Keep task inputs, setup steps, commands, expected outputs, and limitations documented so results can be independently inspected.
 
-## How I approach an evaluation problem
+### 📈 Reliability, Robustness & Failure Analysis
 
-A benchmark is only useful when it distinguishes genuine problem-solving from an answer that merely looks convincing.
+- Repeated-trial analysis for stochastic model behaviour.
+- Pass rate, pass@k, uncertainty summaries, and per-task instability.
+- Model and category comparisons without hiding the underlying attempt-level data.
+- Failure patterns such as partial completion, tool-argument drift, missed constraints, incorrect assumptions, and inconsistent outputs.
+- Clear separation between synthetic demonstration data and measured benchmark results.
 
-1. **Specify the outcome.** Define success, constraints, and observable acceptance criteria.
-2. **Make the environment reproducible.** Pin dependencies and make setup and execution predictable.
-3. **Establish a reference.** Demonstrate that a correct implementation can achieve the expected result.
-4. **Attack the scorer.** Test no-op attempts, common mistakes, boundary cases, and plausible near-misses.
-5. **Separate failure causes.** Distinguish model reasoning errors from verifier defects, environment failures, and ambiguous instructions.
-6. **Keep evidence.** Record commands, outputs, test results, and limitations so another engineer can reproduce the conclusion.
+### 🏗️ Scientific Computing & Systems Verification
 
-The goal is not to make a task look difficult. It is to make correctness measurable.
+- **OpenFOAM / CFD:** Multiphase slot-die coating, operating-envelope analysis, parameterised case generation, compressible annular air seals, and buffered labyrinth seals.
+- **C17 and low-level systems:** Memory/runtime behaviour, process and filesystem boundaries, sanitizers, concurrency, and deterministic regression checks.
+- **RTL and AXI:** Burst sequencing, response ordering, backpressure, stream buffering, reset/status behaviour, and simulator-driven verification with Cocotb.
+- **Full-stack engineering:** API design, authentication/authorization, input validation, frontend workflows, and practical developer tooling.
 
-## Featured AI evaluation tooling
+---
 
-These public projects are practical, inspectable starting points for my work on agent evaluation, benchmark analysis, and evidence-backed tooling.
+## 🧭 Evaluation Harness Architecture
 
-| Project | Focus |
-|---|---|
-| [Agent Evaluation Toolkit](https://github.com/singhsubm/new-one) | Task schemas, weighted checks, score aggregation, diagnostics, and JSON/Markdown reports. |
-| [Agent Reliability Lab](https://github.com/singhsubm/SHOP) | Repeated-trial analysis, pass@k, Wilson intervals, instability detection, and uncertainty summaries. |
-| [Agent Evaluation Console](https://github.com/singhsubm/popX) | Browser-based report inspection, model/category comparisons, filters, and CSV export. |
-| [Evidence-First Document Assistant](https://github.com/singhsubm/Smart_Assistant) | Page-level source provenance, BM25 retrieval, and answer abstention for document QA. |
+The following diagram describes the evaluation workflow I use when designing and reviewing agent tasks. It is a conceptual workflow, not a claim that every stage is implemented in one public application.
 
-The included demonstration records in these tools are synthetic unless a dataset is explicitly identified otherwise. The projects are evaluation utilities and prototypes—not claims of measured commercial-model performance.
+```text
+┌──────────────────────────────────────────────────────┐
+│              1. Problem & Target State               │
+│  Realistic task · Constraints · Observable outcomes  │
+└──────────────────────────┬───────────────────────────┘
+                           │
+                           ▼
+┌──────────────────────────────────────────────────────┐
+│             2. Reproducible Environment               │
+│  Pinned tools · Inputs · Sandbox · Resource limits    │
+│  Known starting state · Explicit network boundaries  │
+└──────────────────────────┬───────────────────────────┘
+                           │
+                           ▼
+┌──────────────────────────────────────────────────────┐
+│                3. Agent Execution                     │
+│  Tool calls · Filesystem changes · Commands · Logs   │
+│  Intermediate state · Final artifact                 │
+└──────────────────────────┬───────────────────────────┘
+                           │
+                           ▼
+┌──────────────────────────────────────────────────────┐
+│              4. Deterministic Verification            │
+│  Reference comparison · Hidden checks · Invariants   │
+│  Negative controls · Boundary & regression tests     │
+└──────────────────────────┬───────────────────────────┘
+                           │
+                           ▼
+┌──────────────────────────────────────────────────────┐
+│                5. Evidence & Analysis                 │
+│  Per-check result · Partial score · Failure cause    │
+│  Repeated trials · Model/category summary            │
+└──────────────────────────────────────────────────────┘
+```
 
-## Computational fluid dynamics and OpenFOAM case studies
+**Core principle:** a score is meaningful only when the task is solvable, the reference is valid, and the verifier measures the intended outcome.
 
-Five separate engineering tasks covering coating-flow stability, automated case generation, and turbomachinery sealing. Build dates below are reproduced from the company-supplied task inventory; they are task build dates, not Git publication dates.
+---
 
-| Project | Company-listed build date | Scope |
+## 🏆 Featured AI Evaluation Projects
+
+### 1. 🧰 [Agent Evaluation Toolkit](https://github.com/singhsubm/new-one)
+
+**Task-data validation, weighted output checks, and deterministic report generation**
+
+- Validates JSONL task and attempt records.
+- Supports weighted `contains`, `not_contains`, `equals`, and regular-expression checks.
+- Distinguishes a full task pass from a partial weighted score.
+- Produces per-model and per-category summaries.
+- Reports missing tasks, unknown task references, duplicate IDs, and other data-quality issues.
+- Exports machine-readable JSON and Markdown reports.
+
+**Engineering note:** this toolkit scores supplied outputs; it does not execute untrusted model code or prove that a rubric is semantically complete.
+
+### 2. 📊 [Agent Reliability Lab](https://github.com/singhsubm/SHOP)
+
+**Repeated-trial analysis for stochastic AI-agent evaluations**
+
+- Calculates pass rates with Wilson score intervals.
+- Computes task-level pass@k when enough attempts are available.
+- Identifies tasks with mixed passing and failing outcomes.
+- Produces model-wise and category-wise reliability summaries.
+- Includes deterministic bootstrap summaries for numeric scores.
+- Validates input records before analysis.
+
+**Engineering note:** the included demonstration records are synthetic. Repeated attempts on the same task may be correlated, so the simple intervals are explicitly documented as descriptive rather than cluster-adjusted inference.
+
+### 3. 📈 [Agent Evaluation Console](https://github.com/singhsubm/popX)
+
+**Browser interface for inspecting evaluation reports**
+
+- Imports reports generated by the Agent Evaluation Toolkit.
+- Displays task counts, scored attempts, pass rate, and mean latency.
+- Compares models and task categories.
+- Filters and searches attempts by task, model, category, and outcome.
+- Exposes individual check-level pass/fail results.
+- Shows missing/unknown/ambiguous task diagnostics.
+- Exports filtered attempt data to CSV.
+
+**Engineering note:** this is a report-inspection UI. It does not execute benchmarks or independently validate the grader behind a report.
+
+### 4. 📚 [Evidence-First Document Assistant](https://github.com/singhsubm/Smart_Assistant)
+
+**Page-aware document retrieval and question answering**
+
+- Extracts page-level text from PDFs and text documents.
+- Uses overlapping chunks while preserving page and word-offset provenance.
+- Ranks candidate passages using BM25 lexical retrieval.
+- Loads transformer models lazily.
+- Displays source passages alongside candidate answers.
+- Includes an abstention path when retrieval is empty or the model score falls below a configured threshold.
+
+**Engineering note:** the extractive model score is not a calibrated probability. OCR is not implemented, and lexical retrieval can miss paraphrases.
+
+---
+
+## 🌊 Computational Fluid Dynamics & OpenFOAM Engineering
+
+Five distinct completed task case studies cover coating-flow stability, automated simulation setup, and turbomachinery sealing. The build dates below are reproduced from the company-supplied task inventory; they are **project build dates**, not the dates on which these public case-study summaries were published to GitHub.
+
+| Engineering task | Company-listed build date | Modelled problem |
 |---|---:|---|
-| [Battery-slurry slot-die bead release](https://github.com/singhsubm/SHUBHAM_SINGH_PORTFOLIO/blob/main/case-studies/openfoam-cfd/slot-die-release.md) | 26 Dec 2025 | Multiphase coating-bead stability and release decisions |
-| [Slot-die operating-envelope bracketing](https://github.com/singhsubm/SHUBHAM_SINGH_PORTFOLIO/blob/main/case-studies/openfoam-cfd/slot-die-envelope.md) | 27 Sep 2026 | Releasable film limits across two web speeds |
-| [Parameterised slot-die case generator](https://github.com/singhsubm/SHUBHAM_SINGH_PORTFOLIO/blob/main/case-studies/openfoam-cfd/slot-die-generator.md) | 02 Dec 2025 | Reusable OpenFOAM case generation for in-range settings |
-| [Compressible annular air-seal generator](https://github.com/singhsubm/SHUBHAM_SINGH_PORTFOLIO/blob/main/case-studies/openfoam-cfd/compressible-air-seal.md) | 07 Dec 2026 | Leakage, shaft power and air-temperature behaviour |
-| [Buffered labyrinth-seal assessment](https://github.com/singhsubm/SHUBHAM_SINGH_PORTFOLIO/blob/main/case-studies/openfoam-cfd/buffered-labyrinth-seal.md) | 28 Dec 2025 | Buffer-pressure threshold across four operating conditions |
+| [Slot-die coating bead release](https://github.com/singhsubm/SHUBHAM_SINGH_PORTFOLIO/blob/main/case-studies/openfoam-cfd/slot-die-release.md) | 26 Dec 2025 | Battery-slurry bead stability and wet-film release decisions |
+| [Slot-die operating-envelope bracketing](https://github.com/singhsubm/SHUBHAM_SINGH_PORTFOLIO/blob/main/case-studies/openfoam-cfd/slot-die-envelope.md) | 27 Sep 2026 | Lower/upper releasable film limits at two web speeds |
+| [Parameterised slot-die case generator](https://github.com/singhsubm/SHUBHAM_SINGH_PORTFOLIO/blob/main/case-studies/openfoam-cfd/slot-die-generator.md) | 02 Dec 2025 | Generate reusable OpenFOAM cases for in-range speed and film settings |
+| [Compressible annular air-seal generator](https://github.com/singhsubm/SHUBHAM_SINGH_PORTFOLIO/blob/main/case-studies/openfoam-cfd/compressible-air-seal.md) | 07 Dec 2026 | Rotor-seal leakage, shaft power, and air-temperature behaviour |
+| [Buffered labyrinth-seal assessment](https://github.com/singhsubm/SHUBHAM_SINGH_PORTFOLIO/blob/main/case-studies/openfoam-cfd/buffered-labyrinth-seal.md) | 28 Dec 2025 | Minimum buffer pressure across four operating conditions |
 
-**Reported platform outcomes:** Claude Opus 5.6 received full marks in 5/5 runs on each completed task. Neon platform results were reported as 2/5 or 3/5 per task; individual task-to-score mapping was not retained, so the range is stated without inventing a mapping. These are owner-reported results, not independent reruns in this portfolio publication.
+### Modelling and verification themes
 
-The detailed case studies are sanitized summaries. Hidden gold solutions, alternative reference implementations, verifier code, calibration scripts and reviewer notes are not published.
+- Two-dimensional multiphase coating-bead modelling with `interFoam`.
+- Shear-thinning slurry properties, surface tension, and speed-dependent wetting inputs.
+- Operating-limit bracketing and mesh-sensitivity checks.
+- Parameterised generation of geometry, mesh, fields, and solver configuration.
+- Compressible annular-seal modelling with swirl and energy coupling.
+- Leakage, shaft-work, mass-conservation, and temperature consistency.
+- Buffered labyrinth-seal flow direction and purge-pressure assessment.
 
-## Selected engineering work
+### Reported platform outcomes
 
-### AI-powered code review
-**[AI-Code-Reviewer](https://github.com/singhsubm/AI-Code-Reviewer)** · React · Vite · Node.js · Express · Google GenAI
+For the five completed tasks, the task owner reports:
 
-A code-review prototype that sends submitted code for AI-generated feedback, with a browser-based editing and review interface.
+- **Claude Opus 5.6:** full marks in 5/5 runs on each completed task.
+- **Neon:** platform-reported outcomes of either 2/5 or 3/5 per task. The individual task-to-score mapping was not retained, so the range is recorded without guessing an allocation.
 
-### Real-time audio broadcast
-**[Audio-Broadcast-System](https://github.com/singhsubm/Audio-Broadcast-System)** · WebRTC · Socket.IO · Node.js · React · Electron
+These are owner-reported platform outcomes, not independent reruns in this public portfolio repository. The public case studies intentionally omit gold solutions, alternate/naive implementations, hidden verifier code, calibration scripts, and answer-bearing data.
 
-A broadcaster/listener application exploring browser audio, WebRTC signalling, listener sessions, and desktop audio capture.
+---
 
-### Local service discovery and booking
-**[Local-Business-Directory](https://github.com/singhsubm/Local-Business-Directory)** · React · Node.js · Express · MongoDB · Cloudinary
+## 🧪 Benchmark & Verification Design Matrix
 
-A location-oriented directory and booking application for businesses and independent service providers, with listing, user, provider, and booking workflows.
+| Domain | Environment / artefact | Main properties evaluated | Verification approach |
+|---|---|---|---|
+| Agent evaluation data | JSONL task and attempt records | Schema validity, task mapping, weighted checks | Deterministic validators and per-check results |
+| Agent reliability | Repeated attempt records | Pass rate, pass@k, unstable tasks | Statistical summaries with documented assumptions |
+| Report inspection | Imported evaluation JSON | Model/category comparisons and attempt-level evidence | Report-schema validation and UI-level filtering |
+| Document QA | PDF/TXT page chunks | Retrieval relevance and source traceability | BM25 ranking, page provenance, and abstention path |
+| Slot-die CFD | OpenFOAM multiphase cases | Bead stability, film limits, wetting-line behaviour | Solver outputs, operating-point comparison, mesh checks |
+| Compressible seals | Annular/labyrinth CFD cases | Leakage, power, temperature, pressure/flow direction | Conservation checks and reference comparison |
+| RTL / AXI | Verilog modules and testbenches | Burst sequencing, response ordering, backpressure | Simulation, directed tests, and regression checks |
+| C17 systems | Native binaries and controlled runtime | Memory, concurrency, durability, and filesystem invariants | Compiler diagnostics, sanitizers, and deterministic tests |
 
-### Driver drowsiness monitoring prototype
-**[Driver-Drowsiness-Safety](https://github.com/singhsubm/Driver-Drowsiness-Safety)** · Python · OpenCV · Streamlit
+---
 
-A computer-vision prototype for webcam-based eye monitoring, alerts, and event logging. This is an experimental project, not a certified automotive safety system.
+## 🛠️ Technical Stack & Tooling
 
-### Systems and verification studies
+| Layer | Technologies & tools |
+|---|---|
+| **Languages** | Python, Java, JavaScript, C17, C++, SQL, HTML, CSS |
+| **AI / evaluation** | JSONL pipelines, deterministic scorers, reference solutions, rubric checks, repeated-trial analysis |
+| **Python & data** | NumPy, Pandas, Matplotlib, OpenCV, Streamlit, PyMuPDF |
+| **Backend** | Node.js, Express, REST APIs, MongoDB |
+| **Frontend** | React, Vite, Tailwind CSS |
+| **Systems & runtime** | Linux, Git, Make, Docker, compiler toolchains, sanitizers |
+| **RTL verification** | Verilog, AXI, Cocotb, Icarus Verilog, Verilator, Yosys |
+| **CFD / simulation** | OpenFOAM, `interFoam`, multiphase and compressible-flow case workflows |
+| **Quality & CI** | Pytest, Python unittest, Node test runner, GitHub Actions |
 
-My systems work includes protocol-level analysis of AXI read paths, burst sequencing, response ordering, buffering/backpressure, and RTL verification workflows using Cocotb and open-source simulators. I focus on the gap between a design that elaborates and one whose corner-case behaviour is actually demonstrated.
+---
 
-> Some evaluation and client work is not public. I describe those areas at a high level and do not publish restricted task data, private grader assets, or confidential implementation details.
+## 🔍 Engineering Principles
 
-## Technical toolkit
+1. **Measure outcomes, not appearances.** A task should be graded on the required result, not on whether an agent followed one preferred implementation path.
+2. **Validate the verifier.** A broken test harness must not be mistaken for a model failure.
+3. **Keep negative controls meaningful.** Plausible wrong answers should fail for the intended reason, not because they do not compile.
+4. **Preserve evidence.** Keep inputs, outputs, commands, versions, and known limitations close to the result.
+5. **Separate capability from infrastructure.** A timeout, unavailable dependency, and incorrect answer are different outcomes.
+6. **Report uncertainty honestly.** Synthetic examples, owner-reported platform results, and independently reproduced measurements must be labelled differently.
+7. **Protect benchmark integrity.** Do not publish private client data, active answer keys, hidden graders, or credentials.
 
-<p>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white" alt="C" />
-  <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white" alt="C++" />
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/Verilog-5C2D91?style=for-the-badge&logoColor=white" alt="Verilog" />
-  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
-  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
-  <img src="https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express" />
-  <img src="https://img.shields.io/badge/MongoDB-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB" />
-  <img src="https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Linux" />
-  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" />
-</p>
+---
 
-**Evaluation & verification:** benchmark design · reference solutions · scorer calibration · hidden tests · trajectory analysis · failure triage · reproducible environments · C17 · sanitizers · Cocotb · Icarus · Verilator · Yosys
-
-## GitHub activity
+## 📈 GitHub Activity
 
 <p align="center">
   <img height="165" src="https://github-readme-stats.vercel.app/api?username=singhsubm&show_icons=true&rank_icon=github&include_all_commits=true&theme=tokyonight&hide_border=true" alt="GitHub statistics" />
@@ -143,25 +247,28 @@ My systems work includes protocol-level analysis of AXI read paths, burst sequen
 </p>
 
 ## 🏅 Leetcode Badges:
-<p align="center" target="_blank rel="noopener noreferrer"">
+
+<p align="center">
   <a href="https://leetcode.com/u/singhsubm/">
     <img src="https://assets.leetcode.com/static_assets/others/2550.gif" alt="50 days Badge" width="100" />
   </a>
 </p>
 
-## A few things I care about
-
-- A benchmark should test the intended skill, not the agent's ability to guess hidden conventions.
-- A passing test suite is evidence only when the tests exercise meaningful failure modes.
-- A reference solution and a strict scorer should agree on the definition of correctness.
-- Reproducibility, attribution, and honest limitations matter as much as a polished demo.
-
 ---
 
-## 🤝 Lets Connect:
+## 📬 Contact & Engagements
+
+Interested in conversations and opportunities involving:
+
+- AI evaluation and coding-agent task authoring.
+- Benchmark/verifier design and scorer validation.
+- Model failure analysis and repeated-trial evaluation.
+- Python tooling, systems verification, and scientific-computing workflows.
+
 <p align="center">
   <img src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExeDc4YnMzNjNqajJtOXhwajBlZ2xlajF2ZzZnczMzNmI2dTg2OGNvbiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/fxnJC3RnipOHMIP9MX/giphy.gif" width="200" alt="Among Us friends" />
 </p>
+
 <p align="center">
   <a href="https://www.instagram.com/singh_subm/">
     <img src="https://img.shields.io/badge/Instagram-%23E4405F.svg?logo=Instagram&logoColor=white" alt="Instagram" />
