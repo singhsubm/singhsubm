@@ -56,6 +56,19 @@ A benchmark is only useful when it distinguishes genuine problem-solving from an
 
 The goal is not to make a task look difficult. It is to make correctness measurable.
 
+## Featured AI evaluation tooling
+
+These public projects are practical, inspectable starting points for my work on agent evaluation, benchmark analysis, and evidence-backed tooling.
+
+| Project | Focus |
+|---|---|
+| [Agent Evaluation Toolkit](https://github.com/singhsubm/new-one) | Task schemas, weighted checks, score aggregation, diagnostics, and JSON/Markdown reports. |
+| [Agent Reliability Lab](https://github.com/singhsubm/SHOP) | Repeated-trial analysis, pass@k, Wilson intervals, instability detection, and uncertainty summaries. |
+| [Agent Evaluation Console](https://github.com/singhsubm/popX) | Browser-based report inspection, model/category comparisons, filters, and CSV export. |
+| [Evidence-First Document Assistant](https://github.com/singhsubm/Smart_Assistant) | Page-level source provenance, BM25 retrieval, and answer abstention for document QA. |
+
+The included demonstration records in these tools are synthetic unless a dataset is explicitly identified otherwise. The projects are evaluation utilities and prototypes—not claims of measured commercial-model performance.
+
 ## Selected engineering work
 
 ### AI-powered code review
