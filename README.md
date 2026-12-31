@@ -258,12 +258,6 @@ These are owner-reported platform outcomes, not independent reruns in this publi
   <a href="https://leetcode.com/u/singhsubm/">
     <img src="https://assets.leetcode.com/static_assets/marketing/2024-200.gif" alt="200 Days LeetCode Badge" width="90" />
   </a>
-  <a href="https://leetcode.com/u/singhsubm/">
-    <img src="assets/leetcode-365.png" alt="365 Days LeetCode Badge" width="90" />
-  </a>
-  <a href="https://leetcode.com/u/singhsubm/">
-    <img src="assets/leetcode-500.png" alt="500 Days LeetCode Badge" width="90" />
-  </a>
 </p>
 
 ---
