@@ -238,14 +238,9 @@ These are owner-reported platform outcomes, not independent reruns in this publi
 
 ## 📈 GitHub Activity
 
-<p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=singhsubm&show_icons=true&rank_icon=github&include_all_commits=true&theme=tokyonight&hide_border=true" alt="GitHub statistics" />
-  <img height="165" src="https://github-readme-streak-stats.demolab.com?user=singhsubm&theme=tokyonight&hide_border=true" alt="GitHub contribution streak" />
+<p align="center" dir="auto">
+  <a target="_blank" rel="noopener noreferrer nofollow" href="https://raw.githubusercontent.com/Adityajl/Adityajl/output/github-contribution-grid-snake-dark.svg?palette=github-dark"><img src="https://raw.githubusercontent.com/Adityajl/Adityajl/output/github-contribution-grid-snake-dark.svg?palette=github-dark" alt="Snake Game" style="max-width: 100%;"></a>
 </p>
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=singhsubm&layout=compact&theme=tokyonight&hide_border=true" alt="Most used languages" />
-</p>
-
 ## 🏅 LeetCode Badges:
 
 <p align="center">
